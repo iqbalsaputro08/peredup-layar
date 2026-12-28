@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Peredup Layar: MATI"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnPermission"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1. Izinkan Tampil di Atas Aplikasi Lain"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnToggle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2. Aktifkan Peredup Layar"
+        android:layout_marginBottom="32dp" />
+
+    <TextView
+        android:id="@+id/tvDimLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Tingkat Kegelapan: 40%"
+        android:textSize="15sp"
+        android:layout_marginBottom="8dp" />
+
+    <SeekBar
+        android:id="@+id/seekDim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="85"
+        android:progress="40"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/tvWarmLabel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Filter Warna Hangat: 0%"
+        android:textSize="15sp"
+        android:layout_marginBottom="8dp" />
+
+    <SeekBar
+        android:id="@+id/seekWarm"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="100"
+        android:progress="0"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Catatan: Kegelapan dibatasi maksimal 85% agar layar tidak pernah gelap total."
+        android:textSize="13sp"
+        android:gravity="center"
+        android:textColor="#666666" />
+
+</LinearLayout>
