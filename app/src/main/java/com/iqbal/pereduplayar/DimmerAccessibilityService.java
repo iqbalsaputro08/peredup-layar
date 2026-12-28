@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService;
 import android.graphics.Color;
 import android.graphics.PixelFormat;
 import android.os.Build;
+import android.util.DisplayMetrics;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -26,7 +27,6 @@ public class DimmerAccessibilityService extends AccessibilityService {
 
     @Override
     public void onAccessibilityEvent(AccessibilityEvent event) {
-        // Tidak perlu memproses event apa pun, hanya memakai overlay-nya
     }
 
     @Override
@@ -43,9 +43,16 @@ public class DimmerAccessibilityService extends AccessibilityService {
                     ? WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY
                     : WindowManager.LayoutParams.TYPE_SYSTEM_OVERLAY;
 
+            // Ambil ukuran fisik layar PENUH (termasuk area notch & tombol navigasi bawah)
+            DisplayMetrics metrics = new DisplayMetrics();
+            windowManager.getDefaultDisplay().getRealMetrics(metrics);
+
+            int fullWidth = metrics.widthPixels;
+            int fullHeight = metrics.heightPixels + 250; // Tambahan ekstra agar bar navigasi bawah pasti tertutup
+
             WindowManager.LayoutParams params = new WindowManager.LayoutParams(
-                    WindowManager.LayoutParams.MATCH_PARENT,
-                    WindowManager.LayoutParams.MATCH_PARENT,
+                    fullWidth,
+                    fullHeight,
                     layoutFlag,
                     WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
                             | WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE
@@ -55,6 +62,8 @@ public class DimmerAccessibilityService extends AccessibilityService {
             );
 
             params.gravity = Gravity.TOP | Gravity.START;
+            params.x = 0;
+            params.y = -100; // Mulai sedikit di atas layar agar notch/status bar juga tertutup penuh
 
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 params.layoutInDisplayCutoutMode =
