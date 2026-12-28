@@ -14,14 +14,29 @@
         android:textSize="18sp"
         android:textStyle="bold"
         android:gravity="center"
-        android:layout_marginTop="24dp"
-        android:layout_marginBottom="24dp" />
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="20dp" />
+
+    <CheckBox
+        android:id="@+id/cbAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Gunakan Mode Accessibility (Tutup tombol navigasi &amp; panel notifikasi)"
+        android:textSize="14sp"
+        android:layout_marginBottom="16dp" />
 
     <Button
         android:id="@+id/btnPermission"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="1. Izinkan Tampil di Atas Aplikasi Lain"
+        android:layout_marginBottom="8dp" />
+
+    <Button
+        android:id="@+id/btnAccessibility"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1b. Buka Pengaturan Aksesibilitas"
         android:layout_marginBottom="12dp" />
 
     <Button
@@ -29,7 +44,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="2. Aktifkan Peredup Layar"
-        android:layout_marginBottom="32dp" />
+        android:layout_marginBottom="28dp" />
 
     <TextView
         android:id="@+id/tvDimLabel"
